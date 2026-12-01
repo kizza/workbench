@@ -1,0 +1,21 @@
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+.DS_Store
+
+# Personal debug catalogue and avatars; the public main resources are safe examples.
+/app/src/debug/res/
+/AGENTS.md
+
+# Local credentials and signing material never belong in a public commit.
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
