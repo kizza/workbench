@@ -9,6 +9,7 @@
 - 🖊️ Native text-selection handles use a Workbench navy accent; web pages keep control of their own caret and text styling.
 - 🔁 A separate, warm WebView per visited service while the activity lives. Each keeps its own page and history; Android Back navigates within the selected page.
 - 🔐 Normal WebView cookies and storage. Web sign-in redirects remain embedded; `tel:` and `mailto:` open their Android handlers.
+- 🧭 An **open in browser** action hands the page you're reading to your default browser — an escape hatch for links that deserve a richer context.
 - 🛟 Loading, error, and retry states. On this test phone a guarded viewport-height fallback compensates for CSS `100vh` resolving to zero, including page-level zoom and SilverBullet's clipped action menu.
 - ⌨️ The WebView resizes above the keyboard using Android IME insets, so bottom inputs stay reachable.
 

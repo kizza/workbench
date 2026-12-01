@@ -35,6 +35,8 @@ class ServiceSession(context: Context, val service: ServiceDefinition) {
         private set
     var canGoBack by mutableStateOf(false)
         private set
+    var currentUrl by mutableStateOf<String?>(null)
+        private set
 
     val webView = ServiceWebView(
         context,
@@ -45,6 +47,7 @@ class ServiceSession(context: Context, val service: ServiceDefinition) {
         },
         onError = { error = it },
         onHistory = { canGoBack = it },
+        onUrlChanged = { currentUrl = it },
     )
 
     fun reload() {

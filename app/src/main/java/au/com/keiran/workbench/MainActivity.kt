@@ -1,6 +1,8 @@
 package au.com.keiran.workbench
 
+import android.content.Intent
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -196,6 +198,7 @@ private fun ServiceTopBar(
 ) {
     var refreshing by remember(service.id) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     TopAppBar(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -209,6 +212,17 @@ private fun ServiceTopBar(
             }
         },
         actions = {
+            IconButton(onClick = {
+                // Hand the current page to the default browser; before the first load
+                // falls back to the service address. The only non-embedded HTTP(S)
+                // handoff, and always user-triggered.
+                val uri = Uri.parse(session.currentUrl ?: service.url)
+                if (uri.scheme?.lowercase() == "http" || uri.scheme?.lowercase() == "https") {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                }
+            }) {
+                Icon(painterResource(R.drawable.ic_open_external), contentDescription = "Open in browser")
+            }
             IconButton(onClick = {
                 refreshing = true
                 session.reload()

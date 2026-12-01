@@ -17,6 +17,7 @@ class ServiceWebView(
     private val onLoading: (Boolean) -> Unit,
     private val onError: (String?) -> Unit,
     private val onHistory: (Boolean) -> Unit,
+    private val onUrlChanged: (String?) -> Unit,
 ) : WebView(context) {
     private var initialUrl: String? = service.url
 
@@ -57,6 +58,13 @@ class ServiceWebView(
                     onLoading(false)
                     onError(error.description.toString())
                 }
+            }
+
+            // Fires on real navigations and on in-page history (pushState) navigations,
+            // so the reported URL stays current for the open-in-browser action.
+            override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
+                onUrlChanged(url)
+                onHistory(view.canGoBack())
             }
 
         }
