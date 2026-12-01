@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<services>
+    <section name="Agents">
+        <service id="agent-one" name="Agent One" url="https://example.com/" icon="@drawable/agent_one" color="#315C8F" />
+        <service id="agent-two" name="Agent Two" url="https://example.org/" icon="@drawable/agent_two" color="#3F7559" />
+    </section>
+    <section name="Context">
+        <service id="notes" name="Notes" url="https://example.net/" icon="@drawable/notes" color="#62547C" />
+    </section>
+</services>
